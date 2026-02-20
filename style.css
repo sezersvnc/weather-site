@@ -1,0 +1,186 @@
+/* Temel Sıfırlama ve Font Ayarı */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+
+  /* Resimlerin slider gibi yumuşak geçmesi için ana ayarlar */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  transition: background-image 1s ease-in-out; /* Slider geçiş efekti */
+
+  /* Varsayılan Arka Plan (Giriş ekranı için) */
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)),
+    url("https://images.unsplash.com/photo-1504608524841-42fe6f032b4b?q=80&w=2000");
+}
+
+/* Bulutlu */
+body.clouds {
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+    url("images/cloudly.jpg");
+}
+
+/* Güneşli / Açık */
+body.clear {
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)),
+    url("images/sunny.jpg");
+}
+
+/* Yağmurlu */
+body.rain {
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+    url("images/rain.jpg");
+}
+
+/* Karlı */
+body.snow {
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)),
+    url("images/snow.jpg");
+}
+
+.container {
+  width: 90%;
+  max-width: 400px;
+  padding: 2rem;
+  /* Glassmorphism Efekti */
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  border-radius: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  text-align: center;
+  transition: transform 0.5s ease;
+}
+.container:hover {
+  transform: scale(1.05);
+}
+
+/* Arama Bölümü */
+.search-section {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 2rem;
+}
+
+#cityInput {
+  flex: 1;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 25px;
+  outline: none;
+  background: rgba(255, 255, 255, 0.9);
+  font-size: 1rem;
+  color: #333;
+}
+
+#searchBtn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 25px;
+  background: #ff9f43;
+  color: white;
+  cursor: pointer;
+  font-weight: bold;
+  transition:
+    transform 0.2s,
+    background 0.3s;
+}
+
+#searchBtn:hover {
+  background: #ee5253;
+  transform: scale(1.05);
+}
+
+/* Ana Bilgi Kartı */
+.city-info h1 {
+  font-size: 2.5rem;
+  margin-bottom: 5px;
+  text-transform: capitalize;
+}
+
+#dateTime {
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+.temp-display {
+  margin: 2rem 0;
+}
+
+.weather-icon {
+  width: 100px;
+  height: 100px;
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.5));
+}
+
+.degree-container {
+  font-size: 4rem;
+  font-weight: bold;
+  margin: 10px 0;
+}
+
+.unit {
+  font-size: 1.5rem;
+  vertical-align: top;
+}
+
+.description {
+  text-transform: capitalize;
+  font-size: 1.2rem;
+  letter-spacing: 1px;
+}
+
+/* Alt Detay Paneli */
+.details-panel {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.detail-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.label {
+  font-size: 0.75rem;
+  opacity: 0.7;
+  margin-bottom: 5px;
+}
+
+.value {
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+/* Hata Mesajı */
+.error-msg {
+  margin-top: 15px;
+  color: #ffcccc;
+  font-size: 0.9rem;
+  background: rgba(255, 0, 0, 0.2);
+  padding: 10px;
+  border-radius: 10px;
+}
+
+.gizli {
+  display: none;
+}

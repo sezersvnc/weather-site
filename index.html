@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+   
+    <div class="container">
+        
+        <header class="search-section">
+            <input type="text" id="cityInput" placeholder="Şehir ismini giriniz..." autocomplete="off">
+            <button id="searchBtn">Ara</button>
+        </header>
+
+        <main class="weather-card" id="weatherCard">
+            <div class="city-info">
+                <h1 id="cityName">Ankara</h1><!--örnek isimler-->
+                <p id="dateTime">18 Şubat 2026, Çarşamba</p>
+            </div>
+            
+            <div class="temp-display">
+                <img src="" alt="Hava Durumu" id="weatherIcon" class="weather-icon">
+                <div class="degree-container">
+                    <span id="tempValue">--</span><span class="unit">°C</span>
+                </div>
+                <p id="weatherDesc" class="description">Parçalı Bulutlu</p>
+            </div>
+
+            <section class="details-panel">
+                <div class="detail-item">
+                    <span class="label">Hissedilen</span>
+                    <span id="feelsLike" class="value">--°C</span>
+                </div>
+                <div class="detail-item">
+                    <span class="label">Nem</span>
+                    <span id="humidity" class="value">--%</span>
+                </div>
+                <div class="detail-item">
+                    <span class="label">Rüzgar</span>
+                    <span id="windSpeed" class="value">-- km/s</span>
+                </div>
+            </section>
+        </main>
+
+        <div id="errorMessage" class="gizli error-msg">
+            Lütfen bu alanı boş bırakmayınız.
+        </div>
+
+        <script src="script.js"></script>
+</body>
+
+</html>
